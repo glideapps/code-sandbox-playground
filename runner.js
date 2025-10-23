@@ -31,8 +31,12 @@ async function main() {
     // Print the result as JSON
     console.log(JSON.stringify(result, null, 2));
   } catch (error) {
-    console.error('Error running code:', error.message);
+    console.error('\n❌ Exception thrown from code.js:\n');
+    console.error('Error:', error.message);
+    console.error('\nStack trace:');
     console.error(error.stack);
+    console.error('\nℹ️  Note: In Glide, throwing an exception triggers an automatic retry.');
+    console.error('    This is useful for transient errors like API 500 responses.\n');
     process.exit(1);
   }
 }

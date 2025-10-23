@@ -93,6 +93,33 @@ export async function run(input) {
 - When deploying to Glide, configure these secrets in the Glide environment
 - **NEVER EVER put actual secret values in code files!**
 
+## Error Handling and Exceptions
+
+**Throw exceptions to signal errors - Glide will automatically retry!**
+
+When your code throws an exception, Glide treats it as an error and will **automatically retry** the operation. This means you can simply throw exceptions when something goes wrong, and Glide handles the retry logic for you.
+
+### Example:
+
+```javascript
+export async function run(input) {
+  const response = await fetch('https://api.example.com/data');
+
+  // Just throw an exception if something goes wrong
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
+  }
+
+  return { data: await response.json() };
+}
+```
+
+**Key points:**
+- Throw exceptions to signal errors
+- Glide automatically retries when exceptions are thrown
+- The dev environment will catch and display exceptions with helpful messages
+- **No retry logic needed in your code** - Glide handles this automatically
+
 ## File Structure
 
 - `code.js` - Your main implementation (edit this!)

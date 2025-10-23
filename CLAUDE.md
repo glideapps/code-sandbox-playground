@@ -250,19 +250,35 @@ Use `console.log()` in your code - output will appear when running:
 npm start -- '{ "debug": true }'
 ```
 
-## Error Handling
+## Error Handling and Exceptions
 
-Handle errors gracefully:
+### Throw exceptions to signal errors - Glide handles retries!
+
+**When your code throws an exception, Glide will automatically retry the operation.**
+
+This means you should simply throw exceptions when something goes wrong, and let Glide handle the retry logic.
+
+### Example:
+
 ```javascript
 export async function run(input) {
-  try {
-    // Your logic
-    return { success: true, result: data };
-  } catch (error) {
-    return { success: false, error: error.message };
+  const response = await fetch(`https://api.example.com/data`);
+
+  // Simply throw an exception if something goes wrong
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.status} ${response.statusText}`);
   }
+
+  const data = await response.json();
+  return { success: true, data };
 }
 ```
+
+### Key Rules:
+1. **Throw exceptions** to signal errors
+2. **DO NOT implement retry logic** - Glide handles retries automatically
+3. **DO NOT catch and suppress errors** unless you have a specific reason
+4. The dev environment will catch exceptions and display them clearly
 
 ## Before Committing
 
