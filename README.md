@@ -1,0 +1,130 @@
+# Glide JS Code Sandbox
+
+A simple development environment for creating and testing JavaScript functions that can be used in the Glide Code Sandbox integration.
+
+## Overview
+
+This sandbox allows you to write a JavaScript function that:
+- Takes a JSON object as input
+- Returns a JSON object as output
+- Can use specific NPM packages
+- Can be easily tested
+
+## Using a Coding Agent
+
+This environment is friendly to coding agents like Claude Code, so just run it and tell it what kind of code you need.  It'll figure it out.  Once it's done, copy/paste the code in `code.js` into the plugin.  You can ignore the rest of this document.
+
+## Getting Started Manually
+
+1. Install dependencies:
+```bash
+npm install
+```
+
+2. Edit `code.js` to implement your logic in the `run` function
+
+3. Test your code:
+```bash
+npm test
+```
+
+4. Run your code with custom input:
+```bash
+npm start -- '{ "your": "input" }'
+```
+
+## Available Packages
+
+Your `code.js` file can import and use these packages:
+- `lodash` - Utility library
+- `date-fns` - Date manipulation
+- `ms` - Time string conversion
+- `uuid` - UUID generation
+- `fast-deep-equal` - Deep equality checking
+
+## File Structure
+
+- `code.js` - Your main implementation (edit this!)
+- `code.test.js` - Test suite for your code
+- `runner.js` - CLI runner (don't modify)
+- `package.json` - Project configuration
+
+## Writing Your Code
+
+The `code.js` file must export an async function named `run`:
+
+```javascript
+export async function run(input) {
+  // Your logic here
+  // input is a JSON object
+  // return a JSON object
+  return {
+    result: "your output"
+  };
+}
+```
+
+### Example
+
+```javascript
+import _ from 'lodash';
+
+export async function run(input) {
+  return {
+    uppercased: _.upperCase(input.text),
+    timestamp: new Date().toISOString()
+  };
+}
+```
+
+Run it:
+```bash
+npm start -- '{ "text": "hello world" }'
+```
+
+## Testing
+
+Tests use Node's built-in test runner. Add your tests to `code.test.js`:
+
+```javascript
+import { test, describe } from 'node:test';
+import assert from 'node:assert';
+import { run } from './code.js';
+
+describe('my tests', () => {
+  test('should work correctly', async () => {
+    const result = await run({ input: 'test' });
+    assert.strictEqual(result.output, 'expected');
+  });
+});
+```
+
+Run tests:
+```bash
+npm test
+```
+
+## Rules and Constraints
+
+- Only `code.js` can be modified for your implementation
+- The function must be named `run` and must be exported
+- Only the specified packages are available
+- No other code files can be imported
+- Input and output must be JSON-serializable objects
+
+## Example Usage
+
+```bash
+# Simple input
+npm start -- '{ "name": "Alice" }'
+
+# Complex input
+npm start -- '{ "users": ["Alice", "Bob"], "active": true, "count": 42 }'
+
+# Run tests
+npm test
+```
+
+## Console Output
+
+All `console.log()` statements in your `code.js` will output to the console, making debugging easy.
