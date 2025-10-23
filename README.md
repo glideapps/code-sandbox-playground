@@ -42,6 +42,57 @@ Your `code.js` file can import and use these packages:
 - `uuid` - UUID generation
 - `fast-deep-equal` - Deep equality checking
 
+## Using Secrets and Environment Variables
+
+### CRITICAL SECURITY RULE
+
+**🚨 NEVER HARDCODE SECRETS IN YOUR CODE! 🚨**
+
+**API keys, tokens, passwords, and any sensitive data MUST ONLY be stored in `.env` files and accessed via `process.env`. NEVER write secrets directly in `code.js` or any other code file!**
+
+**❌ WRONG - NEVER DO THIS:**
+```javascript
+// DANGER! This exposes your secrets!
+const apiKey = 'sk-1234567890abcdef';  // ❌ NO!
+const password = 'mySecretPassword';   // ❌ NO!
+```
+
+**✅ CORRECT - ALWAYS DO THIS:**
+```javascript
+// Safe! Secrets stored in .env file
+const apiKey = process.env.API_KEY;      // ✅ YES!
+const password = process.env.PASSWORD;   // ✅ YES!
+```
+
+---
+
+### How to Use Environment Variables
+
+1. Create a `.env` file in the project root (see `.env.example` for reference):
+```bash
+API_KEY=your_secret_api_key_here
+DATABASE_URL=postgres://localhost/mydb
+```
+
+2. Access them in your `code.js`:
+```javascript
+export async function run(input) {
+  const apiKey = process.env.API_KEY;
+  const dbUrl = process.env.DATABASE_URL;
+
+  // Use your secrets safely
+  return {
+    authenticated: !!apiKey
+  };
+}
+```
+
+**Important:**
+- `.env` is already in `.gitignore` - it will NEVER be committed to version control
+- Use `.env.example` to document which variables are needed (without actual secret values)
+- When deploying to Glide, configure these secrets in the Glide environment
+- **NEVER EVER put actual secret values in code files!**
+
 ## File Structure
 
 - `code.js` - Your main implementation (edit this!)

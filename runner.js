@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import { run } from './code.js';
 
 async function main() {

@@ -2,6 +2,49 @@
 
 This is a Glide JS Code Sandbox environment. Follow these instructions when writing code in this repository.
 
+## ⚠️ CRITICAL SECURITY REQUIREMENT - READ THIS FIRST ⚠️
+
+### NEVER HARDCODE SECRETS IN CODE - EVER!
+
+**THIS IS THE MOST IMPORTANT RULE. VIOLATING THIS RULE IS UNACCEPTABLE.**
+
+- **NEVER** write API keys, tokens, passwords, or any secrets directly in `code.js`
+- **NEVER** write secrets as string literals in your code
+- **ALWAYS** use environment variables via `process.env` for ALL secrets
+- **ALWAYS** create/update `.env.example` to document required environment variables
+
+**❌ ABSOLUTELY FORBIDDEN - YOU MUST NEVER DO THIS:**
+```javascript
+// DANGER! NEVER write secrets like this!
+const apiKey = 'sk-1234567890abcdef';           // ❌ NEVER!
+const password = 'mySecretPassword';            // ❌ NEVER!
+const token = 'ghp_xxxxxxxxxxxxxxxxxxxx';       // ❌ NEVER!
+const secret = input.apiKey || 'default-key';   // ❌ NEVER!
+```
+
+**✅ REQUIRED - YOU MUST ALWAYS DO THIS:**
+```javascript
+// Correct! Always use process.env for secrets
+const apiKey = process.env.API_KEY;             // ✅ ALWAYS!
+const password = process.env.PASSWORD;          // ✅ ALWAYS!
+const token = process.env.GITHUB_TOKEN;         // ✅ ALWAYS!
+
+// Always validate that required secrets exist
+if (!apiKey) {
+  return { error: 'API_KEY environment variable is required' };
+}
+```
+
+**When a user requests functionality requiring secrets:**
+1. Use `process.env.VARIABLE_NAME` in your code
+2. Document the required variable in `.env.example`
+3. NEVER ask the user for the secret value in code
+4. NEVER hardcode any default or fallback secret values
+
+**This is a SECURITY requirement. Code with hardcoded secrets is REJECTED.**
+
+---
+
 ## Core Requirements
 
 ### The `run` Function
@@ -30,6 +73,7 @@ import equal from 'fast-deep-equal';
 ```
 
 ### Restrictions
+- **NO HARDCODED SECRETS - EVER! Use `process.env` for ALL secrets!**
 - NO other npm packages can be added or used
 - NO other local files can be imported
 - NO file system operations
@@ -154,6 +198,51 @@ if (equal(obj1, obj2)) {
 }
 ```
 
+### Using environment variables and secrets
+
+**🔒 MANDATORY: ALL secrets MUST use environment variables - NO EXCEPTIONS! 🔒**
+
+**NEVER write secrets in code. ALWAYS use `process.env`:**
+
+```javascript
+export async function run(input) {
+  // ✅ CORRECT: Access environment variables for ALL secrets
+  const apiKey = process.env.API_KEY;
+  const dbUrl = process.env.DATABASE_URL;
+
+  // ✅ CORRECT: Always validate that required secrets exist
+  if (!apiKey) {
+    return { error: 'API_KEY environment variable is required' };
+  }
+
+  // Use the secrets in your logic
+  return {
+    authenticated: true,
+    // ... your logic here
+  };
+}
+```
+
+**❌ NEVER DO THIS:**
+```javascript
+// WRONG! NEVER hardcode secrets!
+const apiKey = 'sk-abc123';  // ❌ FORBIDDEN!
+const apiKey = input.secret || 'default';  // ❌ FORBIDDEN!
+```
+
+**Setting up environment variables:**
+1. Create/update `.env.example` to document which variables are needed (NO actual values!)
+2. User creates a `.env` file in the project root
+3. User adds their secrets (e.g., `API_KEY=their_actual_key_here`)
+4. Access them in code ONLY via `process.env.VARIABLE_NAME`
+
+**CRITICAL RULES:**
+- `.env` file is in `.gitignore` - secrets are NEVER committed
+- Environment variables are automatically loaded via `dotenv`
+- When users ask for functionality requiring API keys, you MUST use environment variables
+- ALWAYS create/update `.env.example` to document required variables
+- NEVER EVER write actual secret values in code files
+
 ## Debugging
 
 Use `console.log()` in your code - output will appear when running:
@@ -184,11 +273,20 @@ npm test && npm start -- '{ "test": "input" }'
 
 ## Key Reminders
 
+### MOST IMPORTANT:
+- 🚨 **NEVER HARDCODE SECRETS! ALWAYS use `process.env` for API keys, tokens, passwords!**
+- 🚨 **Update `.env.example` when your code needs new environment variables**
+
+### Required:
 - ✅ Export a function named `run` from `code.js`
 - ✅ Take one JSON object parameter
 - ✅ Return a JSON-serializable object
 - ✅ Only use allowed packages
 - ✅ Write tests in `code.test.js`
+- ✅ Use `process.env` for ALL secrets and sensitive data
+
+### Forbidden:
+- ❌ **NEVER write secrets as string literals in code**
 - ❌ Don't modify `runner.js` or `package.json`
 - ❌ Don't import other local files
 - ❌ Don't add new packages
