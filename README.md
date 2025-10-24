@@ -7,7 +7,7 @@ This is a simple development environment for creating and testing Javascript cod
 This sandbox allows you to write a JavaScript function that:
 - Takes a JSON object as input
 - Returns a JSON object as output
-- Can use specific NPM packages
+- Can use the NPM packages that come with the sandbox
 - Can be easily tested
 
 ## Using a Coding Agent
