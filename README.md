@@ -1,6 +1,6 @@
 # Glide JS Code Sandbox
 
-A simple development environment for creating and testing JavaScript functions that can be used in the Glide Code Sandbox integration.
+This is a simple development environment for creating and testing Javascript code that can be used in the [Glide Code Sandbox](https://github.com/glideapps/glide/pull/36675).
 
 ## Overview
 
@@ -12,7 +12,7 @@ This sandbox allows you to write a JavaScript function that:
 
 ## Using a Coding Agent
 
-This environment is friendly to coding agents like Claude Code, so just run it and tell it what kind of code you need.  It'll figure it out.  Once it's done, copy/paste the code in `code.js` into the plugin.  You can ignore the rest of this document.
+This environment is friendly to coding agents like Claude Code, so just run it and tell it what kind of code you need.  It'll figure it out.  Once it's done, copy/paste the code in `code.js` into the plugin.  You can ignore the rest of this document unless you want to develop manually.
 
 ## Getting Started Manually
 
