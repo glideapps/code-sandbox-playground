@@ -77,7 +77,6 @@ import equal from 'fast-deep-equal';
 - NO other npm packages can be added or used
 - NO other local files can be imported
 - NO file system operations
-- NO network requests (unless using allowed packages)
 - Input and output must be JSON-serializable (no functions, undefined, symbols, etc.)
 
 ## Testing Your Code
@@ -306,4 +305,4 @@ npm test && npm start -- '{ "test": "input" }'
 - ❌ Don't modify `runner.js` or `package.json`
 - ❌ Don't import other local files
 - ❌ Don't add new packages
-- ❌ Don't use file system or network operations (unless via allowed packages)
+- ❌ Don't use the file system
